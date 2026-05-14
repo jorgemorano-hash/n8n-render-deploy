@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: n8n-server
+    env: docker
+    region: ohio # Puedes cambiarlo según tu ubicación
+    plan: free # Usa la capa gratuita
+    branch: main
+    envVars:
+      # === CONFIGURACIÓN DE BASE DE DATOS SUPABASE ===
+      - key: DB_TYPE
+        value: postgresdb
+      - key: DB_POSTGRESDB_DATABASE
+        value: postgres
+      - key: DB_POSTGRESDB_HOST
+        sync: false # Deberás llenar esto en el Dashboard de Render
+      - key: DB_POSTGRESDB_PORT
+        value: 5432
+      - key: DB_POSTGRESDB_USER
+        sync: false # Llenar en Render
+      - key: DB_POSTGRESDB_PASSWORD
+        sync: false # Llenar en Render
+      - key: DB_POSTGRESDB_SCHEMA
+        value: public
+      - key: DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
+        value: false
+
+      # === CONFIGURACIÓN DE N8N ===
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true # Render generará una clave segura automáticamente
+      - key: N8N_PORT
+        value: 5678
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_HOST
+        value: n8n-server.onrender.com # Placeholder, luego configúralo si tienes dominio propio
+      - key: N8N_EDITOR_BASE_URL
+        value: https://n8n-server.onrender.com
+      - key: WEBHOOK_URL
+        value: https://n8n-server.onrender.com
+
+      # === CONFIGURACIÓN ADICIONAL ===
+      - key: GENERIC_TIMEZONE
+        value: America/Argentina/Buenos_Aires # Ajustar a tu zona horaria
+      - key: TZ
+        value: America/Argentina/Buenos_Aires
+      - key: N8N_PROXY_HOPS
+        value: 1
