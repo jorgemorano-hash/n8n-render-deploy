@@ -14,7 +14,7 @@ services:
       - key: DB_POSTGRESDB_HOST
         sync: false # Deberás llenar esto en el Dashboard de Render
       - key: DB_POSTGRESDB_PORT
-        value: 5432
+        value: 6543
       - key: DB_POSTGRESDB_USER
         sync: false # Llenar en Render
       - key: DB_POSTGRESDB_PASSWORD
